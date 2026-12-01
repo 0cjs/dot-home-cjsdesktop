@@ -335,9 +335,9 @@ AddToFunc FuncCursorToScreen
 
 DestroyMenu menu-windowops
 AddToMenu menu-windowops
-    + "Window Ops"              Title
-    + "&[	pointer → DP"       CursorMove screen DisplayPort-0 50 50
-    + "&]	pointer → HDMI"     CursorMove screen HDMI-A-0 50 50
+    + "Window Ops"                  Title
+    + "&[	→ top screen"       CursorMove screen $[monitor.0.name] 50 50
+    + "&]	→ bottom screen"    CursorMove screen $[monitor.1.name] 50 50
     + "&{	window → DP"        MoveToScreen DisplayPort-0
     + "&}	window → HDMI"      MoveToScreen HDMI-A-0
     + ""                        Nop
