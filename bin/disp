@@ -141,6 +141,13 @@ _____
         echo 'Run `xresetup` to fix DPI etc.'
         ;;
 
+    x1u)   # X1 external HDMI 4K display
+        xrandr --fb 3840x2160 \
+            --output eDP-1  --pos 0x0 --mode 1920x1080 --panning 3840x2160+0+0 \
+            --output HDMI-1 --pos 0x0 --mode 3840x2160 --rate 30 --scale 1x1 --panning 0x0
+        echo 'Run `xresetup` to fix DPI etc.'
+        ;;
+
     #   GM1Ktec
     gm)     # Back panel HDMI mirrors DP.
         #   Both DP and HDMI on back panel are connected to 4K monitor.
