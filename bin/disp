@@ -141,12 +141,24 @@ _____
         echo 'Run `xresetup` to fix DPI etc.'
         ;;
 
+    #   ThinkPad X1
     x1u)   # X1 external HDMI 4K display
-        xrandr --fb 3840x2160 \
-            --output eDP-1  --pos 0x0 --mode 1920x1080 --panning 3840x2160+0+0 \
-            --output HDMI-1 --pos 0x0 --mode 3840x2160 --rate 30 --scale 1x1 --panning 0x0
-        echo 'Run `xresetup` to fix DPI etc.'
+        xrandr \
+            --output HDMI-1 --primary --mode 3840x2160 \
+                --pos 0x0 --panning 0x0 --rate 30 --scale 1x1 \
+            --output eDP-1 --mode 1920x1080 \
+                --pos 0x0 --panning 3840x2160+0+0
+        xrandr --setmonitor mirror auto HDMI-1,eDP-1
         ;;
+    x1u2)   # X1 external HDMI and 2nd 1080p screen on internal panel
+        xrandr --output eDP-1 --panning 0x0
+        xrandr --delmonitor mirror 2>/dev/null
+        xrandr \
+            --output HDMI-1 --primary --mode 3840x2160 --panning 0x0 \
+                --pos 0x0 --rate 30 --scale 1x1 \
+            --output eDP-1  --below HDMI-1 --mode 1920x1080 --panning 0x0
+        ;;
+    #   XXX For above, maybe can do 60 Hz through USB-C/DisplayPort?
 
     #   GM1Ktec
     gm)     # Back panel HDMI mirrors DP.
