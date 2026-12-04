@@ -105,6 +105,10 @@ _____
         xrandr --output VGA-1 --mode 1920x1080 --same-as LVDS-1
         xrandr --output LVDS-1 --panning $FHD
         ;;
+    x3vq)   # X230 external VGA QHD 2560x1440
+        xrandr --output VGA-1 --mode 2560x1440 --same-as LVDS-1
+        xrandr --output LVDS-1 --panning $FHD
+        ;;
     x3df)   # X230 external DP FHD 1920x1080
         xrandr --output DP-1 --mode 1920x1080 --same-as LVDS-1
         xrandr --output LVDS-1 --panning $FHD
