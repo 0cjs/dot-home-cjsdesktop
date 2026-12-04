@@ -102,6 +102,7 @@ _____
             --output LVDS-1 --auto --fb 1366x768
         ;;
     x3vf)   # X230 external VGA FHD 1920x1080
+        xrandr --output HDMI-1 --off    # disable mini-HDMI that forces 1080p
         xrandr --output VGA-1 --mode 1920x1080 --same-as LVDS-1
         xrandr --output LVDS-1 --panning $FHD
         ;;
