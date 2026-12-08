@@ -20,7 +20,7 @@ user    fonts-inconsolata       Debian.* Ubuntu.*
 user    fonts-noto              Debian.* Ubuntu.*
 user    fonts-noto-cjk          Debian.* Ubuntu.*
 user    fonts-noto-mono         Debian.* Ubuntu.*
-user    fvwm                    Debian.* Ubuntu.14.04 CentOS.7
+user    fvwm3                   Debian.* Ubuntu.14.04 CentOS.7
 user    ibus-gtk                Debian.*
 user    ibus-gtk3               Debian.*
 user    ibus-qt4                Debian.8 Debian.9   # gone on Debian.10,11
