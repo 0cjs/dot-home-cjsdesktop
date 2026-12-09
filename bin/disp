@@ -146,6 +146,23 @@ _____
         echo 'Run `xresetup` to fix DPI etc.'
         ;;
 
+    #   ThinkPad E14
+    e14u)  # E14 external HDMI 4K (internal scrolling copy)
+        xrandr \
+            --output HDMI-A-0 --primary --mode 3840x2160        \
+                --pos 0x0 --panning 0x0                         \
+            --output eDP --mode 1920x1080                       \
+                --pos 0x0 --panning 3840x2160+0+0
+        xrandr --setmonitor mirror auto HDMI-A-0,eDP
+        ;;
+    e14u2)  # E14 external HDMI 4K and 2nd 1080p screen on internal panel
+        xrandr --delmonitor mirror 2>/dev/null
+        xrandr \
+            --output HDMI-A-0 --primary --mode 3840x2160        \
+                --panning 0x0 --pos 0x0                         \
+            --output eDP  --below HDMI-A-0 --mode 1920x1080 --panning 0x0
+        ;;
+
     #   ThinkPad X1
     x1u)   # X1 external HDMI 4K display
         xrandr \
