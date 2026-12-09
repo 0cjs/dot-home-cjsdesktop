@@ -336,8 +336,8 @@ AddToFunc FuncCursorToScreen
 DestroyMenu menu-windowops
 AddToMenu menu-windowops
     + "Window Ops"                  Title
-    + "&[	→ top screen"       CursorMove screen $[monitor.0.name] 50 50
-    + "&]	→ bottom screen"    CursorMove screen $[monitor.1.name] 50 50
+    + "&[	→ primary screen"   CursorMove screen $[monitor.0.name] 50 50
+    + "&]	→ secondary screen" CursorMove screen $[monitor.1.name] 50 50
     + "&{	window → DP"        MoveToScreen DisplayPort-0
     + "&}	window → HDMI"      MoveToScreen HDMI-A-0
     + ""                        Nop
@@ -458,8 +458,8 @@ AddToMenu menu-windowops-resize
 DestroyMenu menu-windowops-movetodesk
 AddToMenu menu-windowops-movetodesk
     + "Move to Desktop" Title
-    + "&[	window → DP"        MoveToScreen DisplayPort-0
-    + "&]	window → HDMI"      MoveToScreen HDMI-A-0
+    + "&[	window → primary screen"    MoveToScreen $[monitor.0.name]
+    + "&]	window → secondary screen"  MoveToScreen $[monitor.1.name]
     + "" Nop
     + "&1" MoveToDesk 0 1
     + "&2" MoveToDesk 0 2
